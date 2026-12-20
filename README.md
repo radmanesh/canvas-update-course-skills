@@ -42,8 +42,9 @@ not copies of each other; see "Claude and ChatGPT versions" below.
 | Date proposals | One week-aligned date per item (same week, same weekday), with alternatives around breaks | Several options per date (same weekday, same class meeting, same fraction of term), each flagged |
 | Checks | Word diff of each new PDF against the old one; package compared with the original export | Independent `validate.py` pass that must report `Errors: 0` |
 
-Use `canvas-syllabus-update` when you want the syllabus and Home page
-documents fixed. Use `canvas-semester-rollover` when you have the source
+* Use `canvas-syllabus-update` when you want the syllabus and Home page
+documents fixed.
+* Use `canvas-semester-rollover` when you have the source
 files and want the whole course moved.
 
 ## Claude and ChatGPT versions
