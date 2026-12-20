@@ -49,7 +49,45 @@ files and want the whole course moved.
 
 ## Claude and ChatGPT versions
 
-### `canvas-syllabus-update`
+Each skill comes in a Claude version and a ChatGPT version. Use the one for
+the assistant you work with: each is written for how that assistant works, so
+the two are not interchangeable.
+
+| You use | Download the file ending in | Source folder |
+|---|---|---|
+| Claude | `-claude.skill` | `Claude/` |
+| ChatGPT | `-chatgpt.skill` | `ChatGPT/` |
+
+**The same in both versions:**
+
+- The job: the same course export in, the same updated `.imscc` and documents
+  out.
+- The main rule: no date is written until the instructor approves it.
+- The calendar: taken from the university's official site and confirmed by
+  the instructor.
+- The core code: `syllabus_tool.py` and `cols2table.py` are identical, and both
+  versions of `canvas-semester-rollover` follow the same steps with the same
+  eight scripts.
+
+**How they differ:**
+
+- **Instructions.** The Claude versions are written for Claude's tools, such
+  as questions with clickable choices (where available) and sending files into
+  the chat. The ChatGPT versions
+  are written for ChatGPT, give download links, and include
+  `agents/openai.yaml` with the name and starter prompt ChatGPT shows.
+- **Approvals (`canvas-syllabus-update`).** Claude asks you at seven separate
+  points, with one table per PDF. ChatGPT combines them into three checkpoints
+  with one shared change plan, so you answer fewer, larger questions.
+- **Safeguards.** The ChatGPT versions add more checks: a
+  `canvas-syllabus-update` run can be resumed, Word edits are applied in
+  verified batches, and the `canvas-semester-rollover` scripts refuse unsafe
+  input and never overwrite existing folders.
+- **Python.** The ChatGPT versions need Python 3.10 or later.
+
+The tables below list the differences in detail.
+
+### Details: `canvas-syllabus-update`
 
 | | Claude | ChatGPT |
 |---|---|---|
@@ -62,10 +100,10 @@ files and want the whole course moved.
 
 `syllabus_tool.py` and `cols2table.py` are identical in both versions.
 
-### `canvas-semester-rollover`
+### Details: `canvas-semester-rollover`
 
-The workflow, the three reference files and the eight scripts are the same in
-both versions. The ChatGPT version adds:
+Both versions have the same workflow, the same three reference files and the
+same eight scripts. The ChatGPT version changes six of the scripts and adds:
 
 - a "Run in ChatGPT" section (where to find the bundled scripts, separate
   work folders, what to do without code execution) and `agents/openai.yaml`;
