@@ -1,0 +1,4 @@
+interface:
+  display_name: "Canvas Syllabus Update"
+  short_description: "Update course PDFs and Canvas dates for a new term"
+  default_prompt: "Use $canvas-syllabus-update to update my Canvas course export and Home page PDFs for a new term using my university's official academic calendar."

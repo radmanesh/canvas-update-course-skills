@@ -1,0 +1,4 @@
+interface:
+  display_name: "Canvas Semester Rollover"
+  short_description: "Review and update Canvas course dates for a new term"
+  default_prompt: "Use $canvas-semester-rollover to prepare my uploaded Canvas export for next semester and show me the proposed changes before applying them."
